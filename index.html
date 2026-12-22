@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toronto Lead Lists · Mainstreet Web Co.</title>
+<meta name="description" content="Weekly Toronto job leads from City records: new home building permits for trades, DineSafe pest citations for pest control, and newly licensed restaurants for suppliers. Free samples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--ink:#111418;--muted:#565b63;--line:#e7e3da;--card:#fff;--brand:#1f5eff;--brand-ink:#1849cc;--brand-soft:#e7eeff;--warm:#ff7a3d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0 0 1em}
+a{color:var(--brand-ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.logo span{color:var(--muted);font-weight:600}
+@media (max-width:520px){.logo span{display:block;font-size:.8rem;line-height:1.2}.logo{line-height:1.2}}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 4px}
+.top nav a:hover{color:var(--brand-ink)}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand-ink);font-weight:600;font-size:.85rem;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:640px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid var(--brand);font-size:1rem}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-ink);border-color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:var(--brand-ink)}
+.btn.ghost:hover{background:var(--brand-soft)}
+section{padding:48px 0}
+.grid2{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.card .for{color:var(--muted);margin-bottom:18px}
+.stats{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stats li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;line-height:1.1}
+.stats span{font-size:.9rem;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:8px;margin:auto 0 4px;padding-top:8px}
+.price b{font-family:"Bricolage Grotesque",sans-serif;font-size:2.2rem}
+.price span{color:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+.card .btns{margin-top:16px}
+.tag{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--warm);margin-right:8px;vertical-align:middle}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:28px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:620px}
+caption{text-align:left;padding:14px 16px 4px;font-weight:600}
+th,td{text-align:left;padding:10px 16px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:16px}
+@media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.steps li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);font-weight:700;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:48px;display:flex;align-items:center}
+details p{color:var(--muted)}
+.upgrade{margin-top:24px;border:1.5px solid var(--brand);background:linear-gradient(180deg,var(--brand-soft),var(--card) 60%)}
+.upgrade.plain{border:1px solid var(--line);background:var(--card)}
+.tracker{display:grid;gap:28px;align-items:center}
+.tracker img{width:100%;height:auto;border:1px solid var(--line);border-radius:18px;display:block}
+@media (min-width:820px){.tracker{grid-template-columns:1.1fr 1fr;gap:44px}}
+.upgrade .badge{align-self:flex-start;background:var(--brand);color:#fff;font-weight:600;font-size:.8rem;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+@media (min-width:820px){.upgrade .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.92rem;color:var(--muted)}
+footer p{margin:.3em 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Mainstreet Web Co. <span>· Toronto Lead Lists</span></a>
+    <nav aria-label="Main"><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <span class="eyebrow">From City of Toronto open data</span>
+    <h1>Fresh Toronto job leads, straight from City records.</h1>
+    <p class="lead">Lists of new job leads, emailed to you as a spreadsheet. See who's building a new house, which restaurants were just cited for pests, and which ones just got licensed.</p>
+    <div class="btns">
+      <a class="btn primary" href="#home-build">Home-build leads</a>
+      <a class="btn ghost" href="#pest">Pest control leads</a>
+      <a class="btn ghost" href="#early">Early leads</a>
+      <a class="btn ghost" href="#restaurants">New restaurant leads</a>
+    </div>
+  </div>
+
+  <section aria-labelledby="lists-h">
+    <div class="wrap">
+      <h2 id="lists-h" class="visually-hidden" style="position:absolute;left:-9999px">The lists</h2>
+      <div class="grid2">
+        <article class="card" id="home-build" aria-labelledby="hb-h">
+          <h3 id="hb-h"><span class="tag" aria-hidden="true"></span>Home-build leads</h3>
+          <p class="for">For landscapers, pavers, interlock, fence and deck builders. New houses, additions and outdoor jobs from the City's residential building permits, sorted by area.</p>
+          <p class="small">Permits issued Nov 20 – Dec 19, 2026:</p>
+          <ul class="stats">
+            <li><b>104</b><span>new houses</span></li>
+            <li><b>121</b><span>additions</span></li>
+            <li><b>54</b><span>laneway &amp; garden suites</span></li>
+            <li><b>71</b><span>decks &amp; garages</span></li>
+          </ul>
+          <p>Each row: street address, area, type of job, estimated cost and the City's job description.</p>
+          <div class="price"><b>$39</b><span>/ month · new list every Monday</span></div>
+          <p class="small">Cancel anytime. City of Toronto only.</p>
+          <div class="btns">
+            <!-- Replace href with your Stripe or Gumroad payment link -->
+            <a class="btn primary" href="mailto:ammarswebsitesgta@gmail.com?subject=Subscribe%3A%20Home-build%20leads">Subscribe</a>
+            <a class="btn ghost" href="samples/home-build-leads-sample.csv" download>Free sample (CSV)</a>
+          </div>
+        </article>
+
+        <article class="card" id="pest" aria-labelledby="pest-h">
+          <h3 id="pest-h"><span class="tag" aria-hidden="true"></span>Restaurant pest leads</h3>
+          <p class="for">For pest control companies. Toronto food businesses cited for pest problems in City DineSafe inspections. They get re-inspected, so they need help fast.</p>
+          <p class="small">Inspections Nov 20 – Dec 18, 2026:</p>
+          <ul class="stats">
+            <li><b>85</b><span>food places cited</span></li>
+            <li><b>55</b><span>pests living on site</span></li>
+            <li><b>19</b><span>pests breeding</span></li>
+            <li><b>19</b><span>missing pest records</span></li>
+          </ul>
+          <p>Each row: business name, address, area, phone, inspection date and what they were cited for.</p>
+          <div class="price"><b>$49</b><span>/ month · new list Monday &amp; Thursday</span></div>
+          <p class="small">Cancel anytime. Chains with national contracts are flagged.</p>
+          <div class="btns">
+            <!-- Replace href with your Stripe or Gumroad payment link -->
+            <a class="btn primary" href="mailto:ammarswebsitesgta@gmail.com?subject=Subscribe%3A%20Restaurant%20pest%20leads">Subscribe</a>
+            <a class="btn ghost" href="samples/pest-leads-sample.csv" download>Free sample (CSV)</a>
+          </div>
+        </article>
+      </div>
+      <article class="card upgrade" id="early" aria-labelledby="early-h">
+        <span class="badge">Upgrade for home-build</span>
+        <div class="cols">
+          <div>
+            <h3 id="early-h">Early leads: hear about the job months sooner</h3>
+            <p class="for">Before a homeowner can build bigger than zoning allows, they apply to the City's Committee of Adjustment. That's often 3–6 months before the building permit, and before they've hired anyone. Early leads adds those filings to your Monday list.</p>
+            <p>Each row: street address, area, type of job and filing date, plus the hearing date and the City's description of the plan once they're posted.</p>
+          </div>
+          <div>
+            <p class="small">Filed Nov 20 – Dec 17, 2026:</p>
+            <ul class="stats">
+              <li><b>47</b><span>new houses planned</span></li>
+              <li><b>76</b><span>additions planned</span></li>
+              <li><b>11</b><span>lots being split</span></li>
+              <li><b>141</b><span>early leads in total</span></li>
+            </ul>
+            <div class="price"><b>$59</b><span>/ month · home-build + early leads</span></div>
+            <p class="small">Replaces the $39 plan. Cancel anytime.</p>
+            <div class="btns">
+              <!-- Replace href with your Stripe or Gumroad payment link -->
+              <a class="btn primary" href="mailto:ammarswebsitesgta@gmail.com?subject=Subscribe%3A%20Home-build%20%2B%20Early%20leads">Subscribe</a>
+              <a class="btn ghost" href="samples/early-leads-sample.csv" download>Free sample (CSV)</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card upgrade plain" id="restaurants" aria-labelledby="rest-h">
+        <div class="cols">
+          <div>
+            <h3 id="rest-h"><span class="tag" aria-hidden="true"></span>New restaurant leads</h3>
+            <p class="for">For hood cleaners, grease trap and fire suppression companies, kitchen equipment repair and other restaurant suppliers. Toronto restaurants that just got a City business licence.</p>
+            <p>Each row: business name, address, licence date, whether it serves alcohol or has a patio, and which restaurant was there before if the City has one on file. Big chains are left out.</p>
+            <p class="small">A new licence can mean a new restaurant, a new owner or a renewal under the same name. Each row says which it looks like.</p>
+          </div>
+          <div>
+            <p class="small">Licensed Nov 19 – Dec 19, 2026:</p>
+            <ul class="stats">
+              <li><b>100</b><span>restaurants licensed</span></li>
+              <li><b>78</b><span>new name at the address</span></li>
+              <li><b>22</b><span>same name, new licence</span></li>
+              <li><b>42</b><span>serve alcohol</span></li>
+            </ul>
+            <div class="price"><b>$49</b><span>/ month · fresh list every month</span></div>
+            <p class="small">Cancel anytime. City of Toronto only.</p>
+            <div class="btns">
+              <!-- Replace href with your Stripe or Gumroad payment link -->
+              <a class="btn primary" href="mailto:ammarswebsitesgta@gmail.com?subject=Subscribe%3A%20New%20restaurant%20leads">Subscribe</a>
+              <a class="btn ghost" href="samples/new-restaurants-sample.csv" download>Free sample (CSV)</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tax-tracker" aria-labelledby="tax-h">
+    <div class="wrap tracker">
+      <img src="img/tax-tracker.jpg" width="1100" height="825" loading="lazy" alt="Tax tracker job sheet with made-up jobs, showing income, costs and profit for each one">
+      <div>
+        <h2 id="tax-h">Tax and job tracker for contractors</h2>
+        <p>A spreadsheet for Ontario contractors who work for themselves. Type in invoices, receipts and work trips. It shows profit for every job, HST by quarter, and one year-end page for your accountant, grouped by CRA T2125 line.</p>
+        <p class="small">For Excel and Google Sheets. One business, one vehicle, January to December. You get a blank tracker and a filled-in example. It's a record-keeping tool, not tax advice, and it's not connected to the CRA.</p>
+        <div class="price"><b>$14.99</b><span>CAD · one time</span></div>
+        <div class="btns">
+          <!-- Replace href with your Stripe or Gumroad payment link -->
+          <a class="btn primary" href="mailto:ammarswebsitesgta@gmail.com?subject=Buy%3A%20Contractor%20tax%20tracker">Email to buy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rows-h">
+    <div class="wrap">
+      <h2 id="rows-h">What a row looks like</h2>
+      <p class="small">Real rows from this month. House numbers and restaurant names are hidden here and included in the full list.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Home-build leads example rows">
+        <table>
+          <caption>Home-build leads</caption>
+          <thead><tr><th scope="col">Issued</th><th scope="col">Job</th><th scope="col">Street</th><th scope="col">Area</th><th scope="col">Est. cost</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 17</td><td>New house</td><td>Knollview Cres</td><td>M2K</td><td>$1,000,000</td></tr>
+            <tr><td>Dec 17</td><td>Tear-down and new house</td><td>Martin Grove Rd</td><td>M9B</td><td>$1,500,000</td></tr>
+            <tr><td>Dec 15</td><td>New detached house</td><td>Wolfrey Ave</td><td>M4K</td><td>$1,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Restaurant pest leads example rows">
+        <table>
+          <caption>Restaurant pest leads</caption>
+          <thead><tr><th scope="col">Inspected</th><th scope="col">Area</th><th scope="col">Result</th><th scope="col">Cited for</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 18</td><td>M1G</td><td>Closed</td><td>Pests breeding; missing pest records</td></tr>
+            <tr><td>Dec 18</td><td>M2H</td><td>Conditional pass</td><td>Pests breeding</td></tr>
+            <tr><td>Dec 17</td><td>M5V</td><td>Conditional pass</td><td>Pests living on site; missing pest records</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><h3>We pull the City's data</h3><p>Building permits, DineSafe inspections and business licences, straight from City of Toronto open data.</p></li>
+        <li><h3>We clean it up</h3><p>Only the jobs that matter to you, sorted by area, with plumbing, signs and other noise removed.</p></li>
+        <li><h3>You get a spreadsheet</h3><p>A CSV by email that opens in Excel or Google Sheets. Call, mail or visit the leads in your areas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>What's the difference between home-build and early leads?</summary><p>Home-build leads come from building permits: the job is approved and about to start. Early leads come from Committee of Adjustment filings: the owner is still planning, so you can reach them before the work is designed and priced. Some early filings get turned down or changed at the hearing.</p></details>
+      <details><summary>Where does the data come from?</summary><p>City of Toronto open data: active building permits, Committee of Adjustment applications, DineSafe restaurant inspections and business licences. All of it is public.</p></details>
+      <details><summary>Which areas are covered?</summary><p>The City of Toronto only, including North York, Scarborough, Etobicoke and East York. Not Mississauga, Brampton or York Region yet.</p></details>
+      <details><summary>Are there names or personal info?</summary><p>No. Home-build leads list the property and the job, not the owner or builder. Pest and new restaurant leads list businesses. We leave personal names out.</p></details>
+      <details><summary>Can I get only my areas?</summary><p>Yes. Tell us your areas (like M4C or "Etobicoke") and your list is filtered to them.</p></details>
+      <details><summary>How do I cancel?</summary><p>Reply to any list email or write to us. No contract, no notice period.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">Mainstreet Web Co.</strong> · 770 Othello Crt, Mississauga, ON L5W 1Y2</p>
+    <p>Questions or a free list for your area: <a href="mailto:ammarswebsitesgta@gmail.com">ammarswebsitesgta@gmail.com</a></p>
+    <p>Contains information licensed under the Open Government Licence – Toronto. Not affiliated with or endorsed by the City of Toronto.</p>
+  </div>
+</footer>
+</body>
+</html>
